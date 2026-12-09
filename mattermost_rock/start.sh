@@ -20,8 +20,13 @@ to_mm_bool() {
 export MM_SQLSETTINGS_DRIVERNAME=postgres
 export MM_SQLSETTINGS_DATASOURCE="postgres://${POSTGRESQL_DB_CONNECT_STRING#postgresql://}"
 export MM_CONFIG="$MM_SQLSETTINGS_DATASOURCE"
-export MM_SERVICESETTINGS_LISTENADDRESS=:8080
-export MM_SERVICESETTINGS_SITEURL="${APP_BASE_URL:-http://localhost:8080}"
+export MM_SERVICESETTINGS_LISTENADDRESS=":${PORT:-8080}"
+export MM_SERVICESETTINGS_DEFAULT_SITEURL=http://localhost$MM_SERVICESETTINGS_LISTENADDRESS
+export MM_SERVICESETTINGS_SITEURL="${APP_BASE_URL:-MM_SERVICESETTINGS_DEFAULT_SITEURL}"
+
+# Metrics (must match metrics-port in paas-config.yaml)
+export MM_METRICSSETTINGS_ENABLE=true
+export MM_METRICSSETTINGS_LISTENADDRESS=":8067"
 
 # ---------------------------------------------------------------------------
 # Charm config options (exposed by paas-charm as APP_* env vars)

@@ -30,7 +30,7 @@ variable "mattermost" {
     app_name = optional(string, "mattermost-k8s")
     channel  = string
     revision = number
-    base     = optional(string, "ubuntu@24.04")
+    base     = optional(string, "ubuntu@26.04")
     config   = optional(map(string), {})
     units    = optional(number, 1)
   })

@@ -1,0 +1,22 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+# Build-time paas-charm settings, packaged into the charm. `port` and
+# `metrics-path` use the Go framework defaults; `metrics-port` is Mattermost's
+# native metrics listener (:8067) rather than the framework default (8080), so
+# the Prometheus scrape job targets the endpoint Mattermost actually serves.
+# Changing these needs a repack and `juju refresh`, not `juju config`.
+port: 8080
+metrics-port: 8067
+metrics-path: /metrics
+
+# OAuth settings are packaged per endpoint since paas-charm 2.0b3. These are
+# the values the go-framework extension used to inject as the defaults of the
+# retired `oauth-redirect-path` and `oauth-scopes` options.
+relations:
+  oauth:
+    redirect-path: /callback
+    scopes:
+      - openid
+      - profile
+      - email

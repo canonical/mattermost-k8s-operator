@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Each revision is versioned by the date of the revision.
 
+## 2026-12-07
+
+- Migrated the charm and rock to the Ubuntu 26.04 LTS base and `paas-charm` 2.0,
+  built with the `uv` plugin and a committed `uv.lock`.
+- Replaced the string `app-secret-key` and the `app-secret-key-id` option with a
+  single secret-typed `app-secret-key`.
+- Moved the application port, metrics endpoint and `OAuth` redirect path and
+  scopes from Juju configuration options to the build-time `paas-config.yaml`.
+
 ## 2026-11-13
 
 - Added a how-to guide for managing push notifications.
