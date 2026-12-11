@@ -15,9 +15,10 @@ from charm import MattermostK8sCharm
 CHARM_META = {
     "name": "mattermost-k8s",
     "containers": {"app": {"resource": "app-image"}},
-    "peers": {"secret-storage": {"interface": "secret-storage"}},
+    "peers": {"peers": {"interface": "peers"}},
     "requires": {
         "postgresql": {"interface": "postgresql_client", "optional": False, "limit": 1},
+        "oauth": {"interface": "oauth", "optional": True, "limit": 1},
         "s3": {"interface": "s3", "optional": True, "limit": 1},
         "smtp": {"interface": "smtp", "optional": True, "limit": 1},
         "logging": {"interface": "loki_push_api"},
@@ -40,28 +41,9 @@ CHARM_ACTIONS = {
 
 CHARM_CONFIG = {
     "options": {
-        "app-port": {
-            "type": "int",
-            "default": 8080,
-            "description": "Default port where the application will listen on.",
-        },
-        "metrics-port": {
-            "type": "int",
-            "default": 8080,
-            "description": "Port where the prometheus metrics will be scraped.",
-        },
-        "metrics-path": {
-            "type": "string",
-            "default": "/metrics",
-            "description": "Path where the prometheus metrics will be scraped.",
-        },
         "app-secret-key": {
-            "type": "string",
-            "description": "Secret key for sessions.",
-        },
-        "app-secret-key-id": {
             "type": "secret",
-            "description": "Juju user secret ID for the app secret key.",
+            "description": "Secret key for sessions.",
         },
         "licence": {
             "type": "string",
@@ -177,10 +159,7 @@ def test_missing_postgresql_integration():
         config=CHARM_CONFIG,
     )
     container = ops.testing.Container(name="app", can_connect=True)
-    peer = ops.testing.PeerRelation(
-        endpoint="secret-storage",
-        local_app_data={"go_secret_key": "test-secret-key"},
-    )
+    peer = ops.testing.PeerRelation(endpoint="peers")
     state_in = ops.testing.State(
         leader=True,
         containers={container},
@@ -190,11 +169,11 @@ def test_missing_postgresql_integration():
     assert state_out.unit_status.name == "blocked"
 
 
-def test_missing_peer_relation():
+def test_missing_secret_key():
     """
-    arrange: State with the container ready but no peer relation.
-    act: Run pebble_ready hook.
-    assert: The unit is waiting for the peer integration.
+    arrange: State with the container ready and a peer relation, but not leader.
+    act: Run config_changed hook.
+    assert: The unit is waiting for the application secret key.
     """
     context = ops.testing.Context(
         charm_type=MattermostK8sCharm,
@@ -203,10 +182,13 @@ def test_missing_peer_relation():
         config=CHARM_CONFIG,
     )
     container = ops.testing.Container(name="app", can_connect=True)
+    peer = ops.testing.PeerRelation(endpoint="peers")
     state_in = ops.testing.State(
+        leader=False,
         containers={container},
+        relations={peer},
     )
-    state_out = context.run(context.on.pebble_ready(container), state_in)
+    state_out = context.run(context.on.config_changed(), state_in)
     assert state_out.unit_status == ops.testing.WaitingStatus(
-        "Waiting for peer integration"
+        "Waiting for secret key creation"
     )
