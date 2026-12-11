@@ -85,7 +85,6 @@ Thinking about using the Mattermost K8s charm for your next project?
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
 
 Tutorial <tutorial>
 how-to/index
