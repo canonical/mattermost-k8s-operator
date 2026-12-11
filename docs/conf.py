@@ -230,10 +230,7 @@ exclude_patterns = [
     "doc-cheat-sheet*",
     ".venv*",
     "_dev",
-<<<<<<< before updating
     "adr/*",
-=======
->>>>>>> after updating
 ]
 
 html_css_files = [
