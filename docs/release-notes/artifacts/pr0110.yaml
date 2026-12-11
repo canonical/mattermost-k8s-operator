@@ -1,0 +1,24 @@
+# Version of the artifact schema
+version_schema: 2
+
+# The key holding the change(s)
+changes:
+- title: Migrated the charm and rock to paas-charm 2.0 on Ubuntu 26.04 LTS
+  author: cyh2012aa
+  type: breaking
+  description: |
+    Rebuilt the charm and the Mattermost rock on the Ubuntu 26.04 LTS base with
+    `paas-charm` 2.0 and the Charmcraft uv plugin. The workload now runs as the
+    non-root `_daemon_` user. `app-secret-key` is a single secret-typed option
+    that takes a Juju user secret ID, replacing the string `app-secret-key` and
+    `app-secret-key-id`. `app-port`, `webserver-port`, `metrics-port`,
+    `metrics-path`, `oauth-redirect-path` and `oauth-scopes` are no longer Juju
+    configuration options; their packaged values live in `paas-config.yaml`.
+    Upgrading deployments set `app-secret-key` from their existing secret and
+    refresh with `--base ubuntu@26.04`.
+  urls:
+    pr:
+      - "https://github.com/canonical/mattermost-k8s-operator/pull/110"
+    related_issue:
+  visibility: public
+  highlight: true
