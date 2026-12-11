@@ -16,6 +16,7 @@ Each revision is versioned by the date of the revision.
   single secret-typed `app-secret-key`.
 - Moved the application port, metrics endpoint and `OAuth` redirect path and
   scopes from Juju configuration options to the build-time `paas-config.yaml`.
+- Renamed the peer relation from `secret-storage` to `peers`.
 
 ## 2026-11-13
 

@@ -14,6 +14,7 @@ changes:
     `app-secret-key-id`. `app-port`, `webserver-port`, `metrics-port`,
     `metrics-path`, `oauth-redirect-path` and `oauth-scopes` are no longer Juju
     configuration options; their packaged values live in `paas-config.yaml`.
+    The peer relation is renamed from `secret-storage` to `peers`.
     Upgrading deployments set `app-secret-key` from their existing secret and
     refresh with `--base ubuntu@26.04`.
   urls:
