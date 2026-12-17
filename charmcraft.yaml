@@ -5,7 +5,8 @@
 # See https://juju.is/docs/sdk/charmcraft-config for guidance.
 name: mattermost-k8s
 type: charm
-base: ubuntu@24.04
+base: ubuntu@26.04
+charm-user: non-root
 
 # the platforms this charm should be built on and run on.
 # you can check your architecture with `dpkg --print-architecture`
@@ -30,6 +31,17 @@ links:
 
 extensions:
   - go-framework
+
+# The go-framework extension injects these declarations when the charm is
+# packed. They are written out here as well so the deployed contract is visible
+# in the source; `parts.charm` and `resources` must not be declared, because the
+# extension rejects customized or reserved fields.
+peers:
+  peers:
+    interface: peers
+containers:
+  app:
+    resource: app-image
 
 actions:
   grant-admin-role:

@@ -1,3 +1,58 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+[project]
+name = "mattermost-k8s"
+version = "0.1.0"
+description = "Juju charm for the Mattermost messaging platform"
+requires-python = ">=3.14"
+# Dependencies of the charm code. The go-framework extension builds the charm
+# with Charmcraft's uv plugin, which installs these from uv.lock.
+dependencies = [
+    "paas-charm>=2.0b3,<3",
+]
+
+[dependency-groups]
+# PYDEPS from libraries that the charm uses; the uv plugin installs only this
+# group into the charm.
+charmlibs-pydeps = []
+# paas-charm is pinned once here and pulled into the groups that import the
+# charm code.
+charm = ["paas-charm>=2.0b3,<3"]
+format = ["ruff"]
+lint = [
+    "ruff",
+    "codespell",
+    {include-group = "charm"},
+]
+unit = [
+    "pytest",
+    "coverage[toml]",
+    "ops[testing]",
+    {include-group = "charm"},
+]
+coverage-report = [
+    "pytest",
+    "coverage[toml]",
+    {include-group = "charm"},
+]
+static = [
+    "pyright",
+    {include-group = "charm"},
+]
+integration = [
+    "pytest",
+    "jubilant",
+    "requests",
+    "boto3",
+    {include-group = "charm"},
+]
+
+[tool.uv]
+# The charm is not a distributable Python package; uv manages the environment
+# and the lock file only.
+package = false
+
 # Testing tools configuration
 [tool.coverage.run]
 branch = true
@@ -8,9 +63,9 @@ show_missing = true
 [tool.pytest.ini_options]
 minversion = "6.0"
 log_cli_level = "INFO"
-pythonpath = [ 
-	"lib", 
-	"src" 
+pythonpath = [
+	"lib",
+	"src"
 ]
 # Turn warnings into errors so deprecations and resource leaks fail the unit
 # suite rather than accumulating unnoticed. Each ignore below is anchored to a
@@ -25,6 +80,10 @@ filterwarnings = [
     # paas_charm.charm_state calls pydantic's deprecated BaseModel.dict();
     # the fix belongs upstream in canonical/paas-charm.
     "ignore:The `dict` method is deprecated; use `model_dump` instead:DeprecationWarning",
+    # dpcharmlibs.interfaces (imported by paas_charm) attaches Field()
+    # metadata inside Annotated unions; the fix belongs upstream in
+    # canonical/data-platform-libs.
+    "ignore::pydantic.warnings.UnsupportedFieldAttributeWarning",
 ]
 
 # Linting tools configuration
@@ -53,7 +112,7 @@ lint.per-file-ignores = {"tests/*" = ["D100","D101","D102","D103","D104"]}
 max-complexity = 10
 
 [tool.codespell]
-skip = "build,lib,venv,icon.svg,.tox,.git,.mypy_cache,.ruff_cache,.coverage,*/docs/_build/*"
+skip = "build,lib,venv,icon.svg,.tox,.git,.mypy_cache,.ruff_cache,.coverage,*/docs/_build/*,uv.lock"
 
 [tool.pyright]
 include = ["src/**.py"]

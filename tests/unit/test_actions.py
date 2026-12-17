@@ -21,9 +21,10 @@ SOCKET_PATH = "/var/tmp/mattermost_local.socket"
 CHARM_META = {
     "name": "mattermost-k8s",
     "containers": {"app": {"resource": "app-image"}},
-    "peers": {"secret-storage": {"interface": "secret-storage"}},
+    "peers": {"peers": {"interface": "peers"}},
     "requires": {
         "postgresql": {"interface": "postgresql_client", "optional": False, "limit": 1},
+        "oauth": {"interface": "oauth", "optional": True, "limit": 1},
         "logging": {"interface": "loki_push_api"},
         "ingress": {"interface": "ingress", "limit": 1},
     },
@@ -44,28 +45,9 @@ CHARM_ACTIONS = {
 
 CHARM_CONFIG = {
     "options": {
-        "app-port": {
-            "type": "int",
-            "default": 8080,
-            "description": "Default port where the application will listen on.",
-        },
-        "metrics-port": {
-            "type": "int",
-            "default": 8080,
-            "description": "Port where the prometheus metrics will be scraped.",
-        },
-        "metrics-path": {
-            "type": "string",
-            "default": "/metrics",
-            "description": "Path where the prometheus metrics will be scraped.",
-        },
         "app-secret-key": {
-            "type": "string",
-            "description": "Secret key for sessions.",
-        },
-        "app-secret-key-id": {
             "type": "secret",
-            "description": "Juju user secret ID for the app secret key.",
+            "description": "Secret key for sessions.",
         },
     },
 }

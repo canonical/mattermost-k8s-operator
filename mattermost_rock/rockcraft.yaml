@@ -2,8 +2,8 @@
 # See LICENSE file for licensing details.
 
 name: mattermost
-base: ubuntu@24.04
-version: '11.7.7-1'
+base: ubuntu@26.04
+version: '11.7.7-2'
 summary: Mattermost is an open source, self-hosted Slack-alternative.
 description: |
   Mattermost offers secure, flexible, and integrated messaging 
@@ -106,6 +106,7 @@ parts:
       mkdir -p $CRAFT_PART_INSTALL/app/config
       mkdir -p $CRAFT_PART_INSTALL/app/plugins
       mkdir -p $CRAFT_PART_INSTALL/app/client/plugins
+      mkdir -p $CRAFT_PART_INSTALL/app-data
     permissions:
       - owner: 584792
         group: 584792

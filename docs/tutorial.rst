@@ -130,7 +130,7 @@ By running ``juju status --relations`` the current state of the deployment can b
    self-signed-certificates/0*  active    idle   10.1.225.141
 
    Integration provider                   Requirer                       Interface          Type     Message
-   mattermost-k8s:secret-storage          mattermost-k8s:secret-storage  secret-storage     peer
+   mattermost-k8s:peers                  mattermost-k8s:peers           peers              peer
    postgresql-k8s:database                mattermost-k8s:postgresql      postgresql_client  regular
    postgresql-k8s:database-peers          postgresql-k8s:database-peers  postgresql_peers   peer
    postgresql-k8s:restart                 postgresql-k8s:restart         rolling_op         peer

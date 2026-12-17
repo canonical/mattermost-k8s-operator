@@ -19,6 +19,9 @@ JUJU_WAIT_TIMEOUT = 1200
 # Mattermost listens on port 8080 inside the workload container
 MATTERMOST_PORT = 8080
 
+# Mattermost exposes Prometheus metrics on its native listener
+MATTERMOST_METRICS_PORT = 8067
+
 
 APP_NAME = "mattermost-k8s"
 
@@ -151,6 +154,18 @@ def mattermost_address(app: str, juju: jubilant.Juju) -> str:
     status = juju.status()
     address = status.apps[app].address or status.apps[app].units[app + "/0"].address
     return f"http://{address}:{MATTERMOST_PORT}"
+
+
+@pytest.fixture(scope="session")
+def mattermost_unit_address(app: str, juju: jubilant.Juju) -> str:
+    """Get the pod IP of the Mattermost unit."""
+    return juju.status().apps[app].units[app + "/0"].address
+
+
+@pytest.fixture(scope="session")
+def mattermost_metrics_address(mattermost_unit_address: str) -> str:
+    """Get the Mattermost metrics address and port."""
+    return f"http://{mattermost_unit_address}:{MATTERMOST_METRICS_PORT}"
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
