@@ -23,6 +23,11 @@
   ],
   "packageRules": [
     {
+      "description": "Keep doc-exec workflow refs in step with the docs requirement",
+      "matchPackageNames": ["canonical/doc-exec"],
+      "enabled": false
+    },
+    {
       "enabled": false,
       "matchFileNames": ["docs/**"]
     },
