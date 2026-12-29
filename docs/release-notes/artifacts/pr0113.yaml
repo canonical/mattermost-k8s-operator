@@ -1,0 +1,15 @@
+version_schema: 2
+changes:
+  - title: Added executable tutorial outputs
+    author: yhaliaw
+    type: minor
+    description: |
+      Executed the Mattermost tutorial in CI and displayed the resulting command
+      output in the published documentation.
+    urls:
+      pr:
+        - https://github.com/canonical/mattermost-k8s-operator/pull/113
+      related_doc:
+        - https://canonical.com/juju/docs/mattermost-k8s-charm/latest/tutorial/
+    visibility: public
+    highlight: false
