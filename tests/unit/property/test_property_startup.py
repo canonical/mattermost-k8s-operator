@@ -9,7 +9,7 @@ from pathlib import Path
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-_START_SCRIPT = Path(__file__).resolve().parents[2] / "mattermost_rock" / "start.sh"
+_START_SCRIPT = Path(__file__).resolve().parents[3] / "mattermost_rock" / "start.sh"
 
 
 def _startup_environment(**settings):
